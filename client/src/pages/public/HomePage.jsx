@@ -22,6 +22,7 @@ import { useSiteData } from '../../context/SiteDataContext';
 import ServiceIcon from '../../components/ServiceIcon';
 import JobCard from '../../components/JobCard';
 import ApplyModal from '../../components/ApplyModal';
+import { COMPANY_INFO } from '../../config/companyInfo';
 
 const TRADE_PILLS = [
   'Worker / Helper',
@@ -57,7 +58,7 @@ export default function HomePage() {
     return <div className="py-24 text-center text-slate-500">Loading Crown Way International...</div>;
   }
 
-  const whatsappClean = String(settings?.whatsapp || '919876543210').replace(/[^0-9]/g, '');
+  const whatsappClean = COMPANY_INFO.whatsappDigits;
   const countries = settings?.countries || [];
   const visibleTestimonials = testimonials.length
     ? testimonials.slice(testOffset, testOffset + 3).concat(
@@ -67,35 +68,38 @@ export default function HomePage() {
 
   return (
     <div className="bg-white text-navy-900">
-      {/* 1. NAUKRIGULF-STYLE TRUSTED BLUE + LIGHT YELLOW SHADE HERO */}
-      <div className="bg-[#0B3D2E] text-gold-300 text-xs font-semibold text-center py-2 px-4 tracking-wide">
-        Trusted Gulf Recruitment, Visa & Passport Consultancy • <span className="text-gold-400 font-bold">MSME • COI • GST Verified</span>
+      {/* 1. NAUKRIGULF-STYLE TRUSTED BLUE + GOLDEN YELLOW HERO */}
+      <div className="bg-navy-950 text-gold-300 text-xs font-semibold text-center py-2 px-4 tracking-wide">
+        Trusted Gulf Recruitment, Visa & Passport Consultancy • <span className="text-gold-500 font-bold">MSME • COI • GST Verified</span>
       </div>
 
-      <section className="relative bg-gradient-to-r from-[#1A56DB] via-[#133E9E] to-[#0A215C] text-white pt-10 pb-24 lg:pt-12 lg:pb-28 overflow-hidden">
-        <div className="absolute -top-20 right-1/4 w-96 h-96 rounded-full bg-gold-400/15 blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-10 w-72 h-72 rounded-full bg-gold-300/10 blur-3xl pointer-events-none" />
+      <section className="relative bg-white text-navy-950 pt-10 pb-28 lg:pt-16 lg:pb-32 overflow-hidden">
+        <img
+          src="/images/hero-bg.png"
+          alt="Crownway International Gulf skyline and global flight network"
+          className="absolute inset-0 w-full h-full object-cover object-center"
+        />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10 grid lg:grid-cols-12 gap-8 items-center">
           {/* Left: Search Headline + White Pill Search Bar + Quick Service Pills */}
           <div className="lg:col-span-7 space-y-5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-100/15 border border-gold-300/30 text-gold-200 text-xs font-semibold">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/95 border border-gold-500/70 text-navy-800 text-xs font-bold shadow-sm">
               <span>{settings?.hero_badge || 'Trusted Overseas Recruitment & Travel Consultancy'}</span>
             </div>
 
-            <h1 className="text-2xl sm:text-4xl font-extrabold text-white leading-tight tracking-tight">
+            <h1 className="text-2xl sm:text-4xl font-extrabold text-navy-950 leading-tight tracking-tight [text-shadow:0_1px_12px_rgba(255,255,255,0.95),0_0_4px_rgba(255,255,255,0.9)]">
               {settings?.hero_title || 'Search Gulf Jobs, Worker Trades, Visa & Passport Services'}
             </h1>
-            <p className="text-blue-100 text-sm sm:text-base max-w-2xl leading-relaxed">
+            <p className="text-navy-900 font-semibold text-sm sm:text-base max-w-2xl leading-relaxed [text-shadow:0_1px_10px_rgba(255,255,255,0.95),0_0_3px_rgba(255,255,255,0.95)]">
               {settings?.hero_subtitle}
             </p>
 
             {/* Naukri-Style Pill Search Bar */}
             <form
               onSubmit={handleHeroSearch}
-              className="bg-white rounded-full p-1.5 shadow-2xl flex items-center gap-2 max-w-2xl border-2 border-gold-300/60"
+              className="bg-white rounded-full p-1.5 shadow-xl flex items-center gap-2 max-w-2xl border-2 border-navy-200/80"
             >
-              <Search className="w-5 h-5 text-slate-400 ml-3 shrink-0" />
+              <Search className="w-5 h-5 text-navy-700 ml-3 shrink-0" />
               <input
                 type="text"
                 value={heroSearch}
@@ -115,37 +119,37 @@ export default function HomePage() {
             <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
               <Link
                 to="/apply/visa"
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gold-50 text-navy-950 hover:bg-gold-400 font-bold shadow-sm transition"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold shadow-sm transition"
               >
-                <FileCheck className="w-3.5 h-3.5 text-gold-700" />
+                <FileCheck className="w-3.5 h-3.5 text-navy-950" />
                 <span>Apply Visa</span>
               </Link>
               <Link
                 to="/apply/passport"
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 text-white font-semibold transition"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/95 hover:bg-navy-800 border border-navy-200 text-navy-900 hover:text-gold-400 font-semibold shadow-sm transition"
               >
-                <BookOpen className="w-3.5 h-3.5 text-gold-300" />
+                <BookOpen className="w-3.5 h-3.5 text-gold-600" />
                 <span>Passport Support</span>
               </Link>
               <Link
                 to="/apply/travel"
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 text-white font-semibold transition"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/95 hover:bg-navy-800 border border-navy-200 text-navy-900 hover:text-gold-400 font-semibold shadow-sm transition"
               >
-                <Plane className="w-3.5 h-3.5 text-gold-300" />
+                <Plane className="w-3.5 h-3.5 text-gold-600" />
                 <span>Travel & Tickets</span>
               </Link>
               <Link
                 to="/track"
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 text-white font-semibold transition"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/95 hover:bg-navy-800 border border-navy-200 text-navy-900 hover:text-gold-400 font-semibold shadow-sm transition"
               >
-                <KeyRound className="w-3.5 h-3.5 text-gold-300" />
+                <KeyRound className="w-3.5 h-3.5 text-gold-600" />
                 <span>Track Serial ID</span>
               </Link>
               <a
                 href={`https://wa.me/${whatsappClean}`}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white font-bold transition"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold shadow-sm transition"
               >
                 <MessageCircle className="w-3.5 h-3.5" />
                 <span>WhatsApp</span>
@@ -189,7 +193,7 @@ export default function HomePage() {
       </section>
 
       {/* Overlapping Floating Twin Cards: Jobs By Location + Jobs By Category */}
-      <section className="bg-[#F4F6FB] pb-12">
+      <section className="bg-[#F2F6FF] pb-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 -mt-14 relative z-20 grid lg:grid-cols-12 gap-6">
           {/* Card 1: Jobs By Location */}
           <div className="lg:col-span-6 bg-white rounded-2xl border border-slate-200/90 shadow-lg p-6">
@@ -298,7 +302,7 @@ export default function HomePage() {
       )}
 
       {/* 3. 2+3 BENTO GRID SERVICES SECTION */}
-      <section className="bg-[#F4F7FC] py-20 border-b border-slate-200/70">
+      <section className="bg-[#F2F6FF] py-20 border-b border-navy-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="text-center max-w-2xl mx-auto mb-14">
             <span className="text-xs font-bold uppercase tracking-wider text-gold-700">
@@ -332,7 +336,7 @@ export default function HomePage() {
                   key={svc.id}
                   className={`${
                     isWide ? 'md:col-span-3' : 'md:col-span-2'
-                  } bg-white rounded-2xl border border-[#E5EAF2] p-7 shadow-sm hover:shadow-md transition flex flex-col justify-between`}
+                  } bg-white rounded-2xl border border-[#D9E2F5] p-7 shadow-sm hover:shadow-md transition flex flex-col justify-between`}
                 >
                   <div>
                     <div className="w-11 h-11 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center mb-5 shadow-sm">
@@ -372,7 +376,7 @@ export default function HomePage() {
             })}
 
             {/* 5th Bento Card: 2-Step OTP & Verified Compliance */}
-            <div className="md:col-span-2 bg-white rounded-2xl border border-[#E5EAF2] p-7 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+            <div className="md:col-span-2 bg-white rounded-2xl border border-[#D9E2F5] p-7 shadow-sm hover:shadow-md transition flex flex-col justify-between">
               <div>
                 <div className="w-11 h-11 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center mb-5 shadow-sm">
                   <KeyRound className="w-5 h-5" />
@@ -414,7 +418,7 @@ export default function HomePage() {
       <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 space-y-24">
         <div className="grid lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6 relative">
-            <div className="rounded-3xl bg-gradient-to-br from-[#EEF4FF] to-[#F8FAFF] border border-brand-100 p-5 sm:p-6 relative">
+            <div className="rounded-3xl bg-gradient-to-br from-[#E8EEFF] to-[#F5F8FF] border border-brand-100 p-5 sm:p-6 relative">
               <div className="relative rounded-2xl overflow-hidden shadow-md">
                 <img
                   src="/images/row1-man.jpg"
@@ -560,7 +564,7 @@ export default function HomePage() {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="rounded-3xl bg-gradient-to-br from-[#EEF4FF] to-[#F8FAFF] border border-brand-100 p-5 sm:p-6 space-y-4">
+            <div className="rounded-3xl bg-gradient-to-br from-[#E8EEFF] to-[#F5F8FF] border border-brand-100 p-5 sm:p-6 space-y-4">
               <div className="relative rounded-2xl overflow-hidden shadow-md">
                 <img
                   src="/images/row2-consultant.jpg"
@@ -613,7 +617,7 @@ export default function HomePage() {
         {/* 6. ALTERNATING ROW 3: 4-STEP PROCESS + FAQS ACCORDION */}
         <div className="grid lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6">
-            <div className="rounded-3xl bg-gradient-to-br from-navy-50 to-[#F8FAFF] border border-navy-100 p-6 sm:p-8 space-y-4">
+            <div className="rounded-3xl bg-gradient-to-br from-navy-50 to-[#F5F8FF] border border-navy-100 p-6 sm:p-8 space-y-4">
               <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-navy-900 text-white text-xs font-bold shadow-md border border-gold-500/40">
                 <FileCheck className="w-3.5 h-3.5 text-gold-400" />
                 <span>4-Step Deployment Process</span>
@@ -703,7 +707,7 @@ export default function HomePage() {
             {visibleTestimonials.map((t) => (
               <div
                 key={t.id}
-                className="bg-white rounded-2xl border border-[#E5EAF2] p-6 shadow-sm flex flex-col justify-between"
+                className="bg-white rounded-2xl border border-[#D9E2F5] p-6 shadow-sm flex flex-col justify-between"
               >
                 <div>
                   <div className="flex gap-1 mb-4">

@@ -43,7 +43,7 @@ export default function ServicesPage() {
           return (
             <div
               key={svc.id}
-              className="bg-white rounded-3xl border border-[#E5EAF2] p-8 shadow-sm grid lg:grid-cols-12 gap-8 items-center"
+              className="bg-white rounded-3xl border border-[#D9E2F5] p-8 shadow-sm grid lg:grid-cols-12 gap-8 items-center"
             >
               <div className="lg:col-span-7 space-y-4">
                 <div className="inline-flex items-center gap-2.5">

@@ -30,7 +30,7 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F4F7FC] world-dots-bg flex flex-col items-center justify-center p-4">
+    <div className="min-h-screen bg-[#F2F6FF] world-dots-bg flex flex-col items-center justify-center p-4">
       <div className="w-full max-w-md bg-white rounded-3xl shadow-xl border border-navy-100 overflow-hidden">
         <div className="bg-navy-900 text-white p-7 text-center border-b-4 border-gold-500">
           <div className="w-12 h-12 rounded-2xl bg-gold-500 text-navy-950 flex items-center justify-center mx-auto mb-3 shadow-sm">

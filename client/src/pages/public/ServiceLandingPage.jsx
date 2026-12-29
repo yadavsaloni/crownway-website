@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import api from '../../api/client';
 import { useSiteData } from '../../context/SiteDataContext';
+import { COMPANY_INFO } from '../../config/companyInfo';
 import ServiceIcon from '../../components/ServiceIcon';
 import JobCard from '../../components/JobCard';
 import ApplyModal from '../../components/ApplyModal';
@@ -75,13 +76,13 @@ export default function ServiceLandingPage() {
   const applyUrl = getApplyTarget(service);
   const isTracked = ['Visa', 'Passport', 'Travel'].includes(service.category);
   const isRecruitment = service.category === 'Recruitment';
-  const whatsappClean = String(settings?.whatsapp || '919876543210').replace(/[^0-9]/g, '');
+  const whatsappClean = COMPANY_INFO.whatsappDigits;
   const serviceFaqs = (service.faqs || []).length > 0 ? service.faqs : globalFaqs || [];
 
   return (
     <div className="bg-white text-slate-900">
       {/* 1. SERVICE HERO SECTION */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-white via-[#F8FAFF] to-navy-50 border-b border-navy-100 py-16 world-dots-bg">
+      <section className="relative overflow-hidden bg-gradient-to-b from-white via-[#F5F8FF] to-navy-50 border-b border-navy-100 py-16 world-dots-bg">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-center relative z-10">
           <div className="lg:col-span-7 space-y-5">
             <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
@@ -156,7 +157,7 @@ export default function ServiceLandingPage() {
 
           {/* Right Quick Summary Card */}
           <div className="lg:col-span-5">
-            <div className="bg-white rounded-3xl border border-[#E5EAF2] p-6 sm:p-7 shadow-lg space-y-5">
+            <div className="bg-white rounded-3xl border border-[#D9E2F5] p-6 sm:p-7 shadow-lg space-y-5">
               <div className="flex items-center justify-between border-b border-slate-100 pb-4">
                 <div>
                   <span className="text-[11px] font-bold uppercase tracking-wider text-gold-700">
@@ -261,7 +262,7 @@ export default function ServiceLandingPage() {
 
       {/* 3. ACTIVE VACANCIES (For Recruitment) OR 4-STEP PROCESS */}
       {isRecruitment && relatedJobs.length > 0 && (
-        <section className="bg-[#F4F7FC] py-16 border-y border-slate-200/80">
+        <section className="bg-[#F2F6FF] py-16 border-y border-navy-100">
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
               <div>
@@ -363,7 +364,7 @@ export default function ServiceLandingPage() {
       </section>
 
       {/* Quick Links to Other Services */}
-      <section className="bg-[#F4F7FC] py-12 border-t border-slate-200/80">
+      <section className="bg-[#F2F6FF] py-12 border-t border-navy-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500 mb-4">
             Explore Other Services

@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { MapPin, Phone, Mail, Clock, MessageCircle, CheckCircle2, Loader2, ArrowRight } from 'lucide-react';
 import api from '../../api/client';
 import { useSiteData } from '../../context/SiteDataContext';
+import { COMPANY_INFO } from '../../config/companyInfo';
 
 export default function ContactPage() {
   const { settings } = useSiteData();
@@ -23,7 +24,7 @@ export default function ContactPage() {
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
 
-  const whatsappClean = String(settings?.whatsapp || '919876543210').replace(/[^0-9]/g, '');
+  const whatsappClean = COMPANY_INFO.whatsappDigits;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -90,15 +91,21 @@ export default function ContactPage() {
               <div className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-gold-600 shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-semibold text-navy-900">Office Address</p>
-                  <p className="text-slate-600">{settings?.address}</p>
+                  <p className="font-semibold text-navy-800">Office Address</p>
+                  <p className="text-slate-600">{COMPANY_INFO.address}</p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
                 <Phone className="w-5 h-5 text-gold-600 shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-semibold text-navy-900">Phone</p>
-                  <p className="text-slate-600">{settings?.phone}</p>
+                  <p className="font-semibold text-navy-800">Phone</p>
+                  <div className="flex flex-col space-y-0.5 text-slate-600">
+                    {COMPANY_INFO.phones.map((p) => (
+                      <a key={p.href} href={p.href} className="hover:text-navy-800 font-medium transition">
+                        {p.display}
+                      </a>
+                    ))}
+                  </div>
                 </div>
               </div>
               <div className="flex items-start gap-3">

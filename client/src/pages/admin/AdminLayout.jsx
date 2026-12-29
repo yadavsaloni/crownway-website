@@ -77,7 +77,7 @@ export default function AdminLayout() {
       <div className="p-3 border-t border-slate-100 space-y-1.5">
         <Link
           to="/"
-          className="flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-[#F4F7FC] hover:text-slate-900"
+          className="flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-[#F2F6FF] hover:text-navy-900"
         >
           <ExternalLink className="w-4 h-4 text-brand-600" />
           <span>View Live Website</span>
